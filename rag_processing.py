@@ -69,7 +69,31 @@ def process_documents(
     print(f"Created {len(chunks)} chunks from {len(raw_docs)} raw pages/documents.")
     return chunks
 
+# --- Example Usage ---
+if __name__ == "__main__":
+    # Replace these with your actual file paths or URLs
+    sample_sources = [
+        "sample.pdf",
+        # "notes.md",
+        # "https://example.com",
+    ]
 
+    # Create a dummy file just so the script runs out-of-the-box if needed
+    if not os.path.exists("sample.pdf") and sample_sources == ["sample.pdf"]:
+        with open("sample.txt", "w", encoding="utf-8") as f:
+            f.write("This is a sample document.\n\n\n   It has messy spacing.   \nPage 1\n")
+        sample_sources = ["sample.txt"]
+
+    processed_chunks = process_documents(
+        sources=sample_sources,
+        chunk_size=600,
+        chunk_overlap=100,
+    )
+
+    # Preview the output
+    for i, chunk in enumerate(processed_chunks[:3]):
+        print(f"\n--- Chunk {i + 1} (Metadata: {chunk.metadata}) ---")
+        print(chunk.page_content)
 
 
 
