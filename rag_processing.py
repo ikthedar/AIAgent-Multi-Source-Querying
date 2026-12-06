@@ -11,10 +11,6 @@ from langchain_community.document_loaders import (
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 
-def load_document(source: str) -> List[Document]:
-    """Loads a local file (PDF, DOCX, TXT, MD) or a web URL."""
-    if source.sta
-
 
 def load_document(source: str) -> List[Document]:
     """Loads a local file (PDF, DOCX, TXT, MD) or a web URL."""
