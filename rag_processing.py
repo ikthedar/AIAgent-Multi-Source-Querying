@@ -1,4 +1,12 @@
-
+"""
+RAG Document Processing Pipeline
+Prepares raw documents so an AI model can search and reference them:
+  • Document Loading: Reads local files (PDF, DOCX, TXT, MD), directories, or web URLs.
+  • Text Cleaning: Removes unnecessary formatting, page numbers, and extra whitespace.
+  • Chunking: Splits large documents into smaller, overlapping pieces to preserve context.
+  • Enrichment & Deduplication: Adds chunk IDs/metadata and removes duplicate text.
+  • Vector Storage: Saves processed chunks locally to a FAISS vector index.
+"""
 
 import hashlib
 import os
