@@ -149,3 +149,7 @@ class MultiSourceRouter:
         return payload
 
 
+    def _append_log(self, payload: dict[str, Any]) -> None:
+        self.log_path.parent.mkdir(parents=True, exist_ok=True)
+        with self.log_path.open("a", encoding="utf-8") as handle:
+            handle.write(json.dumps(payload, ensure_ascii=False) + "\n")
